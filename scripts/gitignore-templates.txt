@@ -1,0 +1,24 @@
+## Language / runtime / ecosystem
+https://raw.githubusercontent.com/github/gitignore/main/Node.gitignore
+
+## IDEs / editors
+https://raw.githubusercontent.com/github/gitignore/main/Global/Cursor.gitignore
+https://raw.githubusercontent.com/github/gitignore/main/Global/Eclipse.gitignore
+https://raw.githubusercontent.com/github/gitignore/main/Global/Emacs.gitignore
+https://raw.githubusercontent.com/github/gitignore/main/Global/JetBrains.gitignore
+https://raw.githubusercontent.com/github/gitignore/main/Global/SublimeText.gitignore
+https://raw.githubusercontent.com/github/gitignore/main/Global/Vim.gitignore
+https://raw.githubusercontent.com/github/gitignore/main/Global/VisualStudioCode.gitignore
+https://raw.githubusercontent.com/github/gitignore/main/VisualStudio.gitignore
+
+## OS / platform
+https://raw.githubusercontent.com/github/gitignore/main/Global/Linux.gitignore
+https://raw.githubusercontent.com/github/gitignore/main/Global/macOS.gitignore
+https://raw.githubusercontent.com/github/gitignore/main/Global/Windows.gitignore
+
+## Tools / documents / misc artifacts
+https://raw.githubusercontent.com/github/gitignore/main/Global/Archives.gitignore
+https://raw.githubusercontent.com/github/gitignore/main/Global/Backup.gitignore
+https://raw.githubusercontent.com/github/gitignore/main/Global/Diff.gitignore
+https://raw.githubusercontent.com/github/gitignore/main/Global/MicrosoftOffice.gitignore
+https://raw.githubusercontent.com/github/gitignore/main/Global/Patch.gitignore

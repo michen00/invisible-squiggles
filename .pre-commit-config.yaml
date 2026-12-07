@@ -67,21 +67,21 @@ repos:
     hooks:
       - id: trailing-whitespace
   - repo: https://github.com/rbubley/mirrors-prettier
-    rev: v3.10.1
+    rev: v3.10.2
     hooks:
       - id: prettier
         types_or: [yaml, markdown, html, css, scss, javascript, json]
   - repo: https://github.com/scop/pre-commit-shfmt
-    rev: v3.14.1-1
+    rev: v3.15.0-1
     hooks:
       - id: shfmt
   - repo: https://github.com/tombi-toml/tombi-pre-commit
-    rev: v1.11.3
+    rev: v1.11.4
     hooks:
       - id: tombi-format
   # Before markdownlint, so its --fix sees the final text; nothing here rewraps prose.
   - repo: https://github.com/michen00/markdown-prose-hooks-py
-    rev: v0.5.3
+    rev: v0.5.4
     hooks:
       - id: unwrap-markdown-prose-py
   - repo: https://github.com/igorshubovych/markdownlint-cli
@@ -106,7 +106,7 @@ repos:
       - id: check-toml
       - id: check-yaml
   - repo: https://github.com/tombi-toml/tombi-pre-commit
-    rev: v1.11.3
+    rev: v1.11.4
     hooks:
       - id: tombi-lint
   - repo: https://github.com/adrienverge/yamllint.git
@@ -115,7 +115,7 @@ repos:
       - id: yamllint
         args: [--strict]
   - repo: https://github.com/adhtruong/mirrors-typos
-    rev: v1.52.2
+    rev: v1.53.0
     hooks:
       - id: typos
   - repo: https://github.com/codespell-project/codespell

@@ -30,7 +30,7 @@ jobs:
 
       - name: Sync files
         id: sync
-        uses: michen00/boilerplate-sync@0e9141c0e4cba19be30565e78b0afdb29e470635 # v1.1.0
+        uses: michen00/boilerplate-sync@786049273f1d49cd1b833a8b6ba50fbfed3ade74 # v1.1.1
         with:
           sources: |
             - source: michen00/template

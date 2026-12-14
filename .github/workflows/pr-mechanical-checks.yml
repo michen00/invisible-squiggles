@@ -40,7 +40,7 @@ jobs:
       - name: Check the title and body
         id: pr
         continue-on-error: true
-        uses: michen00/pr-checks@db89b15bfdb59cf850f498b56d9e3aaba0b2c005 # v0.1.0
+        uses: michen00/pr-checks@79cb9a35cd4ecd3ae5660471d2e950d892e4a888 # v0.5.4
         with:
           max-length: ${{ env.SUBJECT_MAX_LENGTH }}
           upload-findings: 'false'

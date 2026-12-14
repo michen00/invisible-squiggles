@@ -18,6 +18,6 @@ jobs:
     permissions:
       pull-requests: write
     # yamllint disable-line rule:line-length
-    uses: michen00/markdown-prose-hooks/.github/workflows/unwrap-pr-body-check.yml@c699bc9f168b765c8dc3d8e1c1e7c94364117197 # v0.5.3
+    uses: michen00/markdown-prose-hooks/.github/workflows/unwrap-pr-body-check.yml@33611be3aa4679f0d789929e6b79b4837b38c728 # v0.5.4
     with:
       fail-on-wrapped: true

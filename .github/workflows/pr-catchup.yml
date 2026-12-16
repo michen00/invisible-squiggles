@@ -51,7 +51,8 @@ jobs:
         uses: michen00/pr-catchup@344764a9d676de7b766682fa423e59df56d15818 # v0.1.0
         with:
           token: ${{ steps.app-token.outputs.token }}
-          # Dependabot rebases over an added commit only if its message says so.
+          # [dependabot skip] marks this commit as one Dependabot may discard. Without it,
+          # Dependabot stops rebasing its PR, so a later conflict needs `@dependabot recreate`.
           commit-message: |-
             chore: merge {base} into #{number}
 

@@ -132,12 +132,12 @@ chmod 755 "$SRC/alpha.txt"
 chmod 644 "$SRC/nested/beta.txt"
 (cd "$SRC" && zip -q -X -r "$WORK/exec.zip" .)
 node scripts/normalize-vsix.mjs "$WORK/exec.zip" > /dev/null
-if ! unzip -Z "$WORK/exec.zip" alpha.txt | grep -q '^-rwxr-xr-x'; then
+if ! grep -q '^-rwxr-xr-x' < <(unzip -Z "$WORK/exec.zip" alpha.txt); then
   echo "FAIL: executable bit was not preserved as 0755" >&2
   unzip -Z "$WORK/exec.zip" alpha.txt >&2
   exit 1
 fi
-if ! unzip -Z "$WORK/exec.zip" 'nested/beta.txt' | grep -q '^-rw-r--r--'; then
+if ! grep -q '^-rw-r--r--' < <(unzip -Z "$WORK/exec.zip" 'nested/beta.txt'); then
   echo "FAIL: non-executable entry was not canonicalised to 0644" >&2
   unzip -Z "$WORK/exec.zip" 'nested/beta.txt' >&2
   exit 1

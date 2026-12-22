@@ -121,7 +121,7 @@ expect_shim_failure() {
   if err=$(PATH="$shim_dir:$PATH" "$RIDERS" "$(git rev-list -n1 v0.4.0)" 2>&1 > /dev/null); then
     echo "FAIL: $what should have stopped the run, but it succeeded" >&2
     FAILURES=$((FAILURES + 1))
-  elif ! printf '%s' "$err" | grep -q "$want"; then
+  elif ! grep -q "$want" <<< "$err"; then
     echo "FAIL: $what should have said '$want'; got:" >&2
     printf '%s\n' "$err" | sed 's/^/       /' >&2
     FAILURES=$((FAILURES + 1))
@@ -163,7 +163,7 @@ fi
 # precisely the tag nobody else can check. Asserted against the resolved recipe rather
 # than the comment above it, which used to claim this and was wrong.
 recipe=$(make -n verify-tag VERSION=v0.4.2 SIGNERS_FILE=/tmp/not-the-committed-one 2> /dev/null || true)
-if ! printf '%s' "$recipe" | grep -q 'allowedSignersFile=\.github/allowed_signers'; then
+if ! grep -q 'allowedSignersFile=\.github/allowed_signers' <<< "$recipe"; then
   echo "FAIL: make verify-tag does not check .github/allowed_signers when SIGNERS_FILE" >&2
   echo "      is overridden; the committed trust root is not a floor. Recipe:" >&2
   printf '%s\n' "$recipe" | sed 's/^/       /' >&2

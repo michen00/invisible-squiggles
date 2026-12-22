@@ -356,7 +356,7 @@ cleanup() {
   rm -f "$TEMP_FILE" "$CLIFF_OUTPUT" "$HEAD_CHANGELOG" "$EXPECTED_OUTPUT" "$STAGED_CONTENT"
   if [[ $STASHED == true ]] && [[ -n $STASH_REF ]]; then
     # Check if stash still exists before trying to pop
-    if git stash list | grep -q "^${STASH_REF}"; then
+    if grep -q "^${STASH_REF}" < <(git stash list); then
       echo "Restoring stashed changes to ${CHANGELOG}..." >&2
       git stash pop --quiet "$STASH_REF" 2> /dev/null
     fi
@@ -378,7 +378,7 @@ OTHER_STAGED_FILES=""
 # If committing, check for conflicting staged changes
 if [[ $SHOULD_COMMIT == true ]]; then
   # Check if CHANGELOG.md has staged changes
-  if git diff --cached --name-only | grep -q "^${CHANGELOG}$"; then
+  if grep -q "^${CHANGELOG}$" < <(git diff --cached --name-only); then
     # CHANGELOG.md is staged - check if it matches what git cliff would generate
     # We'll verify this after generating the expected content
     CHANGELOG_ALREADY_STAGED=true
@@ -407,7 +407,7 @@ if ! git diff --quiet "$CHANGELOG" 2> /dev/null; then
   git stash push -m "$STASH_MSG" -- "$CHANGELOG"
   STASHED=true
   # Track the stash reference (most recent stash matching our message)
-  STASH_REF=$(git stash list | grep -m1 -F "$STASH_MSG" | cut -d: -f1 || true)
+  STASH_REF=$(grep -m1 -F "$STASH_MSG" < <(git stash list) | cut -d: -f1 || true)
 fi
 
 TEMP_FILE=$(mktemp)

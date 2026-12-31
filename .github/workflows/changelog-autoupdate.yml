@@ -22,7 +22,7 @@ jobs:
           fetch-depth: 0 # Full history needed for git cliff
           persist-credentials: false
       - name: Install git-cliff
-        uses: taiki-e/install-action@cb21635faa06ceaf680d847699fdb2eecaf38b39 # v2.91.6
+        uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7
         with:
           tool: git-cliff
       # git-cliff needs a token to resolve commit authors to GitHub usernames.
@@ -66,7 +66,7 @@ jobs:
         with:
           name: changelog
       - name: Push changes and create PR
-        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77 # v8.1.5
         with:
           branch: '${{ env.BRANCH_NAME }}'
           sign-commits: true
